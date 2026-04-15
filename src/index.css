@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* trigger dark mode when the .dark class is present */
+@custom-variant dark (&:where(.dark, .dark *));
+
+.btn {
+  @apply rounded cursor-pointer transition-all duration-200 dark:hover:bg-mauve-700
+  hover:bg-indigo-200 hover:scale-105 active:scale-95;
+
+  @apply disabled:cursor-not-allowed disabled:opacity-50
+  disabled:hover:scale-100 disabled:hover:bg-transparent;
+}
+
+.main-btn {
+  @apply rounded cursor-pointer transition-all duration-200
+  hover:bg-indigo-600 hover:text-white hover:scale-105 active:scale-95;
+
+  @apply disabled:cursor-not-allowed disabled:opacity-50
+  disabled:hover:scale-100 disabled:hover:bg-transparent disabled:hover:text-black dark:disabled:hover:text-white;
+}
+
+.li-class {
+  @apply flex items-center justify-between bg-white m-2 p-3 border border-mauve-200 rounded-lg min-h-12 shadow-md hover:scale-102 dark:bg-mauve-950 transition-all duration-200;
+}
