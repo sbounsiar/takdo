@@ -10,6 +10,13 @@ type TodoListProps = {
   onDelete: (id: number) => void;
 };
 
+/**
+ * TodoList Component
+ * Renders the list of todos
+ * - Shows empty state when no todos exist
+ * - Maps todos to TodoItem components
+ * - Forwards all action handlers to child TodoItem components
+ */
 const TodoList = ({
   todos,
   onToggle,
@@ -18,12 +25,14 @@ const TodoList = ({
   onCancelEdit,
   onDelete,
 }: TodoListProps) => {
+  // Display empty state message - uses .empty-state CSS class
   if (todos.length === 0) {
-    return <p className="text-gray-500">No tasks yet.</p>;
+    return <p className="empty-state">No tasks yet.</p>;
   }
 
   return (
     <ul className="w-full max-w-lg mx-4">
+      {/* Render each todo as a TodoItem component */}
       {todos.map((todo) => (
         <TodoItem
           key={todo.id}

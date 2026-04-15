@@ -16,6 +16,12 @@ type TodoItemProps = {
   onDelete: (id: number) => void;
 };
 
+/**
+ * TodoItem Component
+ * Renders a single todo with two display modes:
+ * 1. View mode: Shows todo text with checkbox and action buttons
+ * 2. Edit mode: Shows inline text input with save/cancel buttons
+ */
 const TodoItem = ({
   todo,
   onToggle,
@@ -24,41 +30,45 @@ const TodoItem = ({
   onCancelEdit,
   onDelete,
 }: TodoItemProps) => {
+  // Local state for edit input - syncs with todo.text when editing starts
   const [input, setInput] = useState(todo.text);
 
+  /** Sync input when todo text changes (e.g., from parent edits) */
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setInput(todo.text);
   }, [todo.text]);
 
+  /** Handle edit form submission: save changes and trim whitespace */
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!input.trim()) return;
+    if (!input.trim()) return; // Prevent empty updates
     onSaveEdit(todo.id, input.trim());
   };
 
+  // EDIT MODE: Inline form with text input and save/cancel buttons
   return todo.isEditing ? (
-    <li className="li-class">
-      <form onSubmit={handleSubmit} className="flex items-center gap-2 w-full">
+    <li className="todo-item">
+      <form onSubmit={handleSubmit} className="todo-edit-form">
+        {/* Edit input field - uses .todo-edit-input CSS class */}
         <input
           type="text"
           value={input}
-          className="flex-1 p-1 border border-gray-200 rounded outline-none focus:ring-1 focus:ring-blue-500 min-w-0 text-gray-900 dark:text-gray-100 dark:hover:bg-mauve-800"
+          className="todo-edit-input"
           autoFocus
           onChange={(e) => setInput(e.target.value)}
         />
-        <div className="flex items-center gap-1 shrink-0">
-          <button
-            disabled={!input.trim()}
-            type="submit"
-            className="p-2 btn text-gray-600 dark:text-gray-300"
-          >
+        {/* Save/Cancel action buttons - uses .todo-edit-actions CSS class */}
+        <div className="todo-edit-actions">
+          {/* Save button - disabled if input is empty - uses .icon-btn CSS class */}
+          <button disabled={!input.trim()} type="submit" className="icon-btn">
             <CheckIcon className="w-5 h-5" />
           </button>
+          {/* Cancel button - discards changes - uses .icon-btn CSS class */}
           <button
             type="button"
             onClick={() => onCancelEdit(todo.id)}
-            className="p-2 btn text-gray-600 dark:text-gray-300"
+            className="icon-btn"
           >
             <XMarkIcon className="w-5 h-5" />
           </button>
@@ -66,38 +76,44 @@ const TodoItem = ({
       </form>
     </li>
   ) : (
-    <li className="li-class">
-      <div className="flex items-center gap-3 min-w-0 flex-1">
+    // VIEW MODE: Display todo with checkbox, text, and action buttons
+    <li className="todo-item">
+      {/* Left side: checkbox and todo text - uses .todo-item-content CSS class */}
+      <div className="todo-item-content">
+        {/* Checkbox input - toggles completion status - uses .todo-checkbox CSS class */}
         <input
-          className="w-4 h-4 shrink-0 cursor-pointer"
+          className="todo-checkbox"
           id={`todo-${todo.id}`}
           type="checkbox"
           checked={todo.completed}
           onChange={() => onToggle(todo.id)}
         />
+        {/* Todo text label - applies strikethrough and gray color when completed */}
+        {/* Uses .todo-label CSS class with conditional .todo-label-completed modifier */}
         <label
           htmlFor={`todo-${todo.id}`}
-          className={`truncate cursor-pointer ${
-            todo.completed
-              ? "line-through text-gray-400"
-              : "text-gray-900 dark:text-gray-100"
+          className={`todo-label ${
+            todo.completed ? "todo-label-completed" : ""
           }`}
         >
           {todo.text}
         </label>
       </div>
-      <div className="flex items-center gap-1 shrink-0 ml-4">
+      {/* Right side: Edit and Delete buttons - uses .todo-actions CSS class */}
+      <div className="todo-actions">
+        {/* Edit button - enables editing mode - uses .icon-btn CSS class */}
         <button
           type="button"
           onClick={() => onEdit(todo.id)}
-          className="p-2 btn text-gray-600 dark:text-gray-300"
+          className="icon-btn"
         >
           <PencilSquareIcon className="w-5 h-5" />
         </button>
+        {/* Delete button - removes todo - uses .icon-btn CSS class */}
         <button
           type="button"
           onClick={() => onDelete(todo.id)}
-          className="p-2 btn text-gray-600 dark:text-gray-300"
+          className="icon-btn"
         >
           <TrashIcon className="w-5 h-5" />
         </button>

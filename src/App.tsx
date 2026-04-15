@@ -6,6 +6,7 @@ import TodoFilter from "./components/TodoFilter";
 import { SunIcon, MoonIcon } from "@heroicons/react/24/outline";
 import { useTheme } from "./contexts/ThemeContext";
 
+/** Type definition for a single todo item */
 export type Todo = {
   id: number;
   text: string;
@@ -13,22 +14,35 @@ export type Todo = {
   isEditing: boolean;
 };
 
+/** Filter options for displaying todos */
 export type Filter = "all" | "active" | "completed";
 
+/**
+ * Main App component
+ * Manages overall app state: todos list, filter selection, and theme
+ * Handles all todo CRUD operations and passes them to child components
+ */
 const App = () => {
+  // Persist todos to localStorage
   const [todos, setTodos] = useLocalStorage<Todo[]>("todos", []);
+
+  // Current active filter
   const [filter, setFilter] = useState<Filter>("all");
+
+  // Theme state and toggle function from context
   const { darkMode, toggleTheme } = useTheme();
 
+  /** Filter todos based on current filter selection */
   const filteredTodos = todos.filter((todo) => {
     if (filter === "active") return !todo.completed;
     if (filter === "completed") return todo.completed;
     return true; // "all"
   });
 
+  /** Add a new todo to the list */
   const addTodo = (text: string) => {
     const newTodo: Todo = {
-      id: Date.now(),
+      id: Date.now(), // Simple unique ID based on timestamp
       text,
       completed: false,
       isEditing: false,
@@ -36,6 +50,7 @@ const App = () => {
     setTodos((prev) => [...prev, newTodo]);
   };
 
+  /** Toggle todo completion status */
   const toggleTodo = (id: number) => {
     setTodos((prev) =>
       prev.map((todo) =>
@@ -44,8 +59,8 @@ const App = () => {
     );
   };
 
+  /** Enable edit mode for a specific todo */
   const editTodo = (id: number) => {
-    // Start Editing
     setTodos((prev) =>
       prev.map((todo) =>
         todo.id === id ? { ...todo, isEditing: true } : todo,
@@ -53,8 +68,8 @@ const App = () => {
     );
   };
 
+  /** Save edited todo text and exit edit mode */
   const saveEditedTodo = (id: number, text: string) => {
-    // Save editing
     setTodos((prev) =>
       prev.map((todo) =>
         todo.id === id ? { ...todo, text: text, isEditing: false } : todo,
@@ -62,8 +77,8 @@ const App = () => {
     );
   };
 
+  /** Discard changes and exit edit mode without saving */
   const cancelEditTodo = (id: number) => {
-    // Cancel editing
     setTodos((prev) =>
       prev.map((todo) =>
         todo.id === id ? { ...todo, isEditing: false } : todo,
@@ -71,20 +86,15 @@ const App = () => {
     );
   };
 
+  /** Remove a todo from the list */
   const deleteTodo = (id: number) => {
     setTodos((prev) => prev.filter((todo) => todo.id !== id));
   };
 
   return (
-    <div
-      className={
-        "min-h-dvh flex flex-col items-center p-5 dark:bg-mauve-950 dark:text-gray-100 bg-mauve-50 text-black transition-colors duration-300"
-      }
-    >
-      <button
-        className="absolute top-1 right-1 m-1 p-2 btn text-gray-600 dark:text-gray-300"
-        onClick={toggleTheme}
-      >
+    <div className="app-container">
+      {/* Theme toggle button: switches between light and dark mode */}
+      <button className="theme-toggle" onClick={toggleTheme}>
         {darkMode ? (
           <MoonIcon className="h-5 w-5" />
         ) : (
@@ -93,9 +103,8 @@ const App = () => {
       </button>
 
       <section>
-        <h1 className="text-3xl md:text-5xl md:mb-10 mt-4 mb-2 cursor-default  font-bold tracking-tighter bg-gradient-to-r from-blue-600 to-indigo-500 bg-clip-text text-transparent hover:from-indigo-500 hover:to-teal-400 transition-colors duration-500 animate-fade-in">
-          Takdo.. your Todo App
-        </h1>
+        <h1 className="app-title">Takdo.. your Todo App</h1>
+        {/* Responsive hero image: smaller when todos exist */}
         <img
           src="/heroImage.svg"
           alt="App Illustration"
@@ -105,8 +114,10 @@ const App = () => {
         />
       </section>
 
+      {/* Input form to add new todos */}
       <TodoInput addTodo={addTodo} />
 
+      {/* Filter controls: All, Active, Completed + task counter */}
       <TodoFilter
         filter={filter}
         setFilter={setFilter}
@@ -114,6 +125,7 @@ const App = () => {
         todos={todos}
       />
 
+      {/* Main todo list: displays filtered todos */}
       <TodoList
         todos={filteredTodos}
         onToggle={toggleTodo}
