@@ -1,332 +1,62 @@
-@import "tailwindcss";
-
 /* trigger dark mode when the .dark class is present */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/**
- * ==============================================
- * CSS CUSTOM PROPERTIES (VARIABLES)
- * ==============================================
- * Theme variables for light and dark modes
- * Update these values to customize the entire theme
- */
+@import "tailwindcss";
 
-/** Light mode variables (default) */
+/* root variables for theme colors */
 :root {
-  /* Background colors */
-  --bg-primary: #ffffff; /* Main item backgrounds */
-  --bg-secondary: #f5f3f0; /* App background (mauve-50) */
-  --bg-hover: #ece9e4; /* Hover state backgrounds (mauve-100) */
-  --bg-active: #e2ddd4; /* Active/border backgrounds (mauve-200) */
-  --bg-muted: #2d2420; /* Muted backgrounds (mauve-950) for contrast */
-
-  /* Text colors */
-  --text-primary: #000000; /* Main text (black) */
-  --text-secondary: #6b7280; /* Secondary text (gray-500) */
-  --text-muted: #9ca3af; /* Muted text (gray-400) */
-  --text-light: #4b5563; /* Light text (gray-600) */
-
-  /* Border colors */
-  --border-color: #d1d5db; /* Borders (gray-300) */
-  --border-item: #d7cfc6; /* Item borders (mauve-200) */
-
-  /* Accent colors */
-  --accent-primary: #6366f1; /* Indigo-500 */
-  --accent-hover: #4f46e5; /* Indigo-600 */
-  --accent-light: #c7d2fe; /* Indigo-200 */
-  --accent-primary-alt: #2563eb; /* Blue-600 for focus */
-  --accent-secondary: #14b8a6; /* Teal-400 for gradients */
-
-  /* State colors */
-  --focus-ring: #3b82f6; /* Focus ring (blue-500) */
-  --disabled-opacity: 0.5;
-  --shadow-item: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-item-hover: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --bg: #f8fafc; /* mauve-50-ish */
+  --text: #0f172a; /* slate-900-ish */
+  --muted: #9ca3af; /* gray-400-ish */
+  --li-bg: #ffffff;
 }
 
-/** Dark mode variables - activated when .dark class is present */
+/* dark mode styles */
 .dark {
-  /* Background colors - modern dark palette with subtle depth */
-  --bg-primary: #1a1a24; /* Slightly lighter dark with blue undertone */
-  --bg-secondary: #0f1117; /* Deep dark for container */
-  --bg-hover: #2d3139; /* Elevated hover state */
-  --bg-active: #3d4455; /* Active/border layer */
-  --bg-muted: #f0f0f0; /* Light contrast overlay */
-
-  /* Text colors - enhanced readability */
-  --text-primary: #e8eaed; /* Soft white for main text */
-  --text-secondary: #adb5bd; /* Medium gray for secondary */
-  --text-muted: #868d96; /* Darker gray for muted */
-  --text-light: #c5cad1; /* Light gray for tertiary */
-
-  /* Border colors - modern subtle borders */
-  --border-color: #3d4455; /* Matches active state */
-  --border-item: #2d3139; /* Subtle item borders */
-
-  /* Accent colors - vibrant and modern */
-  --accent-primary: #818cf8; /* Bright indigo */
-  --accent-hover: #a5b4fc; /* Light indigo for hover */
-  --accent-light: #4c1d95; /* Deep purple for depth */
-  --accent-primary-alt: #60a5fa; /* Bright blue */
-  --accent-secondary: #22d3ee; /* Cyan for accents */
-
-  /* State colors */
-  --focus-ring: #60a5fa; /* Blue focus ring */
-  --disabled-opacity: 0.5;
-  --shadow-item: 0 1px 3px 0 rgba(0, 0, 0, 0.4);
-  --shadow-item-hover: 0 8px 16px -2px rgba(0, 0, 0, 0.5);
+  --bg: #061025; /* mauve-950-ish */
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --li-bg: #0b1220;
 }
 
-/**
- * ==============================================
- * LAYOUT & CONTAINERS
- * ==============================================
- * Main structural classes for app layout and visual hierarchy
- */
-
-/** Full-screen container with theme-aware background and text colors */
-.app-container {
-  @apply min-h-dvh flex flex-col items-center p-5 transition-colors duration-300;
-  background-color: var(--bg-secondary);
-  color: var(--text-primary);
+/* root app wrapper to centralize theme styles */
+.app-root {
+  background-color: var(--bg);
+  color: var(--text);
 }
 
-/** Fade-in animation for title */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/** Gradient heading with hover effect and fade-in animation */
-.app-title {
-  @apply text-3xl md:text-5xl mt-4 mb-2 md:mb-10 cursor-default font-bold tracking-tighter bg-gradient-to-r bg-clip-text text-transparent;
-  background-image: linear-gradient(
-    to right,
-    var(--accent-primary-alt),
-    var(--accent-secondary)
-  );
-  background-size: 200% 100%;
-  background-position: 0% 0%;
-  transition: background-position 0.5s ease;
-  animation: fadeIn 0.6s ease-in-out forwards;
-}
-
-.app-title:hover {
-  background-position: 100% 0%;
-}
-
-/**
- * ==============================================
- * BUTTONS & INTERACTIONS
- * ==============================================
- * Reusable button styles with hover/focus states and accessibility
- */
-
-/** Icon button: small, rounded, interactive with scale effects */
-.icon-btn {
-  @apply p-2 rounded cursor-pointer transition-all duration-200 hover:scale-105 active:scale-95;
-  color: var(--text-light);
+.todo-input {
+  @apply rounded flex-1 border border-gray-300 focus:outline-none hover:bg-(--muted) transition-colors duration-300;
+  color: var(--text);
   background-color: transparent;
 }
 
-.icon-btn:hover {
-  background-color: var(--bg-hover);
+.text-muted {
+  color: var(--muted);
 }
 
-/** Disabled state for icon buttons: remove interactivity and reduce visibility */
-.icon-btn:disabled {
-  @apply cursor-not-allowed hover:scale-100;
-  opacity: var(--disabled-opacity);
+.select-input {
+  @apply px-3 py-1 mb-2 rounded border border-gray-300 focus:outline-none transition-colors duration-500;
+  color: var(--text);
   background-color: transparent;
 }
 
-/** Primary action button with border and filled hover state */
-.primary-btn {
-  @apply p-2 rounded cursor-pointer transition-all duration-200 border hover:scale-105 active:scale-95;
-  color: var(--text-light);
-  border-color: var(--accent-primary);
-  background-color: transparent;
+.btn {
+  @apply rounded cursor-pointer transition-all duration-200 dark:hover:bg-mauve-700 hover:bg-indigo-200 hover:scale-105 active:scale-95;
 }
 
-.primary-btn:hover {
-  background-color: var(--accent-hover);
-  color: white;
-  border-color: var(--accent-hover);
+.main-btn {
+  @apply rounded cursor-pointer transition-all duration-200 hover:bg-indigo-600 hover:text-white hover:scale-105 active:scale-95;
+  @apply disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 disabled:hover:bg-transparent;
 }
 
-/** Disabled state for primary buttons */
-.primary-btn:disabled {
-  @apply cursor-not-allowed hover:scale-100;
-  opacity: var(--disabled-opacity);
-  background-color: transparent;
-  color: var(--text-light);
+.li-class {
+  @apply flex items-center justify-between m-2 p-3 border rounded-lg min-h-12 shadow-md hover:scale-102 transition-all duration-200;
+  background-color: var(--li-bg);
+  border-color: rgba(148, 163, 184, 0.08);
+  color: var(--text);
 }
 
-/** Theme toggle button: positioned in top-right corner */
-.theme-toggle {
-  @apply absolute top-1 right-1 m-1 p-2 rounded cursor-pointer transition-all duration-200 hover:scale-105 active:scale-95;
-  color: var(--text-light);
-  background-color: transparent;
-}
-
-.theme-toggle:hover {
-  background-color: var(--bg-hover);
-}
-
-.theme-toggle:disabled {
-  @apply cursor-not-allowed hover:scale-100;
-  opacity: var(--disabled-opacity);
-  background-color: transparent;
-}
-
-/**
- * ==============================================
- * FORMS & INPUTS
- * ==============================================
- * Input fields and form layouts with focus states
- */
-
-/** Form wrapper: flex layout with max-width constraint */
-.form-wrapper {
-  @apply flex w-full max-w-lg gap-2 m-4;
-}
-
-/** Text input with focus ring and dark mode support */
-.form-input {
-  @apply px-3 p-2 flex-1 border rounded outline-none transition-colors duration-300;
-  color: var(--text-primary);
-  border-color: var(--border-color);
-  background-color: var(--bg-primary);
-}
-
-.form-input::placeholder {
-  color: var(--text-secondary);
-}
-
-.form-input:hover {
-  background-color: var(--bg-hover);
-}
-
-.form-input:focus {
-  border-color: var(--focus-ring);
-  box-shadow: 0 0 0 1px var(--focus-ring);
-}
-
-/** Select dropdown with themed styling */
-.form-select {
-  @apply px-3 py-1 mb-2 rounded border cursor-pointer transition-colors duration-500 outline-none;
-  color: var(--text-secondary);
-  border-color: var(--border-color);
-  background-color: transparent;
-}
-
-.form-select:hover {
-  background-color: var(--bg-hover);
-}
-
-.form-select:focus {
-  border-color: var(--accent-primary);
-  box-shadow: 0 0 0 1px var(--accent-primary);
-}
-
-/**
- * ==============================================
- * TODO ITEMS
- * ==============================================
- * List item styles and todo-specific components
- */
-
-/** Main todo item container with hover effects */
-.todo-item {
-  @apply flex items-center justify-between m-2 p-3 border rounded-lg min-h-12 shadow-md hover:shadow-lg hover:scale-102 transition-all duration-200;
-  background-color: var(--bg-primary);
-  border-color: var(--border-item);
-  box-shadow: var(--shadow-item);
-}
-
-.todo-item:hover {
-  box-shadow: var(--shadow-item-hover);
-}
-
-/** Content area: checkbox, label, and text display */
-.todo-item-content {
-  @apply flex items-center gap-3 min-w-0 flex-1;
-}
-
-/** Checkbox input: small, non-shrinking */
-.todo-checkbox {
-  @apply w-4 h-4 shrink-0 cursor-pointer;
-}
-
-/** Todo text label: truncates overflow and handles completed state via modifiers */
-.todo-label {
-  @apply truncate cursor-pointer transition-all duration-200;
-  color: var(--text-primary);
-}
-
-/** Applied when todo is marked completed: strikethrough text and gray color */
-.todo-label-completed {
-  @apply line-through;
-  color: var(--text-muted);
-}
-
-/** Action buttons container: edit and delete buttons */
-.todo-actions {
-  @apply flex items-center gap-1 shrink-0 ml-4;
-}
-
-/** Form layout for inline editing of todo text */
-.todo-edit-form {
-  @apply flex items-center gap-2 w-full;
-}
-
-/** Text input during edit mode */
-.todo-edit-input {
-  @apply flex-1 p-1 min-w-0 border rounded outline-none transition-colors duration-200;
-  color: var(--text-primary);
-  border-color: var(--border-color);
-  background-color: var(--bg-primary);
-}
-
-.todo-edit-input:hover {
-  background-color: var(--bg-hover);
-}
-
-.todo-edit-input:focus {
-  border-color: var(--focus-ring);
-  box-shadow: 0 0 0 1px var(--focus-ring);
-}
-
-/** Button group for save/cancel edit actions */
-.todo-edit-actions {
-  @apply flex items-center gap-1 shrink-0;
-}
-
-/**
- * ==============================================
- * TEXT & STATS
- * ==============================================
- * Typography and status text styles
- */
-
-/** Task counter: shows completed vs total */
-.task-stats {
-  @apply text-sm;
-  color: var(--text-secondary);
-}
-
-/** Empty state message when no todos exist */
-.empty-state {
-  color: var(--text-secondary);
-}
-
-/** Filter controls container with spacing */
-.filter-container {
-  @apply w-full max-w-lg mx-4 flex justify-between items-baseline;
+.todo-text {
+  color: var(--text);
 }

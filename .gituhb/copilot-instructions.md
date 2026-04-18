@@ -142,6 +142,39 @@ Do NOT comment obvious code
 
 ---
 
+## 🌵 Git Commit Guidelines
+
+- **Format:** Use conventional commit format: `type(scope): description`
+- **Allowed Types:** feat, fix, docs, style, refactor, perf, test, chore, ci
+- **Scope:** Include a scope when changes affect a specific module (e.g., api, ui, auth).
+- **Imperative Mood:** Use the imperative mood (e.g., "Add feature" not "Added feature").
+- **Constraints:** - Subject line must be under 50 characters.
+  - Analyze only the staged diff to determine changes.
+- **Emoji Legend:** Start every commit with exactly one emoji:
+  - ✨ `feat` (New features)
+  - 🐛 `fix` (Bug fixes)
+  - 📝 `docs` (Documentation)
+  - 🎨 `style` (CSS, formatting, no logic change)
+  - ♻️ `refactor` (Code restructuring)
+  - ⚡ `perf` (Performance improvements)
+- **Structure:** - Use a well-structured body for complex changes.
+  - Explain the **What** and **Why**, using bullet points (\*) for clarity.
+  - If a change is breaking, add a ! after the type/scope and include BREAKING CHANGE: in the footer
+
+## 🧪 UX Rules
+
+- Disable buttons when input is invalid
+- Trim user input before saving
+- Provide clear visual feedback (hover, disabled, editing)
+- Keep layout responsive and clean
+- Avoid UI clutter
+
+---
+
+## 🚀 Copilot Behavior Guidelines
+
+When generating code:
+
 ## 🧪 UX Rules
 
 - Disable buttons when input is invalid

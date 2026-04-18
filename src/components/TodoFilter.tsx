@@ -1,5 +1,6 @@
 import type { Filter, Todo } from "../App";
 
+// Prop types for the TodoFilter component
 type TodoFilterProps = {
   filter: Filter;
   setFilter: (value: Filter) => void;
@@ -7,12 +8,6 @@ type TodoFilterProps = {
   todos: Todo[];
 };
 
-/**
- * TodoFilter Component
- * Provides filter controls and task counter
- * - Dropdown to switch between All, Active, and Completed
- * - Displays current progress: filtered count / total count
- */
 const TodoFilter = ({
   filter,
   setFilter,
@@ -20,20 +15,20 @@ const TodoFilter = ({
   todos,
 }: TodoFilterProps) => {
   return (
-    <div className="filter-container">
-      {/* Dropdown filter selector - uses .form-select CSS class */}
+    <div className="w-full max-w-lg mx-4 flex justify-between  items-baseline-last">
+      {/* filter dropdown */}
       <select
         value={filter}
         onChange={(e) => setFilter(e.target.value as Filter)}
-        className="form-select"
+        className="select-input"
       >
         <option value="all">All Tasks</option>
         <option value="active">Active</option>
         <option value="completed">Completed</option>
       </select>
 
-      {/* Task counter: shows filtered count vs total - uses .task-stats CSS class */}
-      <p className="task-stats">
+      {/* task count */}
+      <p className="text-sm text-muted">
         {filteredTodos.length} / {todos.length} tasks
       </p>
     </div>
