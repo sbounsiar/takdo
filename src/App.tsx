@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo, useCallback } from "react";
 import TodoInput from "./components/TodoInput";
 import TodoList from "./components/TodoList";
 import useLocalStorage from "./hooks/useLocalStorage";
@@ -23,68 +23,88 @@ const App = () => {
   const { darkMode, toggleTheme } = useTheme();
 
   // Filter todos based on the selected filter
-  const filteredTodos = todos.filter((todo) => {
-    if (filter === "active") return !todo.completed;
-    if (filter === "completed") return todo.completed;
-    return true; // "all"
-  });
+  const filteredTodos = useMemo(() => {
+    return todos.filter((todo) => {
+      if (filter === "active") return !todo.completed;
+      if (filter === "completed") return todo.completed;
+      return true; // "all"
+    });
+  }, [todos, filter]);
 
   // CRUD Operations
 
-  const addTodo = (text: string) => {
-    const newTodo: Todo = {
-      id: Date.now(),
-      text,
-      completed: false,
-      isEditing: false,
-    };
-    setTodos((prev) => [...prev, newTodo]);
-  };
+  const addTodo = useCallback(
+    (text: string) => {
+      const newTodo: Todo = {
+        id: Date.now(),
+        text,
+        completed: false,
+        isEditing: false,
+      };
+      setTodos((prev) => [...prev, newTodo]);
+    },
+    [setTodos],
+  );
 
-  const toggleTodo = (id: number) => {
-    setTodos((prev) =>
-      prev.map((todo) =>
-        todo.id === id ? { ...todo, completed: !todo.completed } : todo,
-      ),
-    );
-  };
+  const toggleTodo = useCallback(
+    (id: number) => {
+      setTodos((prev) =>
+        prev.map((todo) =>
+          todo.id === id ? { ...todo, completed: !todo.completed } : todo,
+        ),
+      );
+    },
+    [setTodos],
+  );
 
-  const editTodo = (id: number) => {
-    // Start Editing
-    setTodos((prev) =>
-      prev.map((todo) =>
-        todo.id === id ? { ...todo, isEditing: true } : todo,
-      ),
-    );
-  };
+  const editTodo = useCallback(
+    (id: number) => {
+      // Start Editing
+      setTodos((prev) =>
+        prev.map((todo) =>
+          todo.id === id ? { ...todo, isEditing: true } : todo,
+        ),
+      );
+    },
+    [setTodos],
+  );
 
-  const saveEditedTodo = (id: number, text: string) => {
-    // Save editing
-    setTodos((prev) =>
-      prev.map((todo) =>
-        todo.id === id ? { ...todo, text: text, isEditing: false } : todo,
-      ),
-    );
-  };
+  const saveEditedTodo = useCallback(
+    (id: number, text: string) => {
+      // Save editing
+      setTodos((prev) =>
+        prev.map((todo) =>
+          todo.id === id ? { ...todo, text: text, isEditing: false } : todo,
+        ),
+      );
+    },
+    [setTodos],
+  );
 
-  const cancelEditTodo = (id: number) => {
-    // Cancel editing
-    setTodos((prev) =>
-      prev.map((todo) =>
-        todo.id === id ? { ...todo, isEditing: false } : todo,
-      ),
-    );
-  };
+  const cancelEditTodo = useCallback(
+    (id: number) => {
+      // Cancel editing
+      setTodos((prev) =>
+        prev.map((todo) =>
+          todo.id === id ? { ...todo, isEditing: false } : todo,
+        ),
+      );
+    },
+    [setTodos],
+  );
 
-  const deleteTodo = (id: number) => {
-    setTodos((prev) => prev.filter((todo) => todo.id !== id));
-  };
+  const deleteTodo = useCallback(
+    (id: number) => {
+      setTodos((prev) => prev.filter((todo) => todo.id !== id));
+    },
+    [setTodos],
+  );
 
   return (
     <div className="app-root min-h-dvh flex flex-col items-center p-5 transition-colors duration-300">
       {/* Theme Toggle Button */}
       <button
-        className="p-2 btn color-[var(--text)] absolute top-1 right-1 m-1"
+        className="p-2 btn text-[var(--text)] absolute top-1 right-2 m-2"
         onClick={toggleTheme}
       >
         {darkMode ? (
@@ -96,7 +116,7 @@ const App = () => {
 
       {/* App Header */}
       <section>
-        <h1 className="text-3xl md:text-5xl md:mb-10 mt-4 mb-2 cursor-default  font-bold tracking-tighter bg-gradient-to-r from-blue-600 to-indigo-500 bg-clip-text text-transparent hover:from-indigo-500 hover:to-teal-400 transition-colors duration-500 animate-fade-in">
+        <h1 className="text-3xl md:text-5xl md:mb-10 mt-4 mb-2 cursor-default  font-bold tracking-tighter bg-gradient-to-r from-blue-500 to-indigo-500 bg-clip-text text-transparent hover:from-indigo-500 hover:to-teal-400 transition-colors duration-500 animate-fade-in">
           Takdo.. your Todo App
         </h1>
         <img

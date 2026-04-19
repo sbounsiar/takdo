@@ -5,18 +5,20 @@
 
 /* root variables for theme colors */
 :root {
-  --bg: #f8fafc; /* mauve-50-ish */
-  --text: #0f172a; /* slate-900-ish */
-  --muted: #9ca3af; /* gray-400-ish */
+  --bg: #f5f3f0;
+  --bg-hover: #ece9e4;
+  --text: #2d2420;
+  --muted: #9ca3af;
   --li-bg: #ffffff;
 }
 
 /* dark mode styles */
 .dark {
-  --bg: #061025; /* mauve-950-ish */
+  --bg: #1a1a24;
+  --bg-hover: #2d3139;
   --text: #f8fafc;
   --muted: #94a3b8;
-  --li-bg: #0b1220;
+  --li-bg: #22222f;
 }
 
 /* root app wrapper to centralize theme styles */
@@ -26,7 +28,7 @@
 }
 
 .todo-input {
-  @apply rounded flex-1 border border-gray-300 focus:outline-none hover:bg-(--muted) transition-colors duration-300;
+  @apply rounded flex-1 border border-gray-300 focus:outline-none hover:bg-(--bg-hover) transition-colors duration-300;
   color: var(--text);
   background-color: transparent;
 }
@@ -36,18 +38,18 @@
 }
 
 .select-input {
-  @apply px-3 py-1 mb-2 rounded border border-gray-300 focus:outline-none transition-colors duration-500;
+  @apply px-3 py-1 mb-2 rounded border border-gray-300 hover:bg-(--bg-hover) focus:outline-none transition-colors duration-500;
   color: var(--text);
   background-color: transparent;
 }
 
 .btn {
-  @apply rounded cursor-pointer transition-all duration-200 dark:hover:bg-mauve-700 hover:bg-indigo-200 hover:scale-105 active:scale-95;
+  @apply rounded cursor-pointer transition-all duration-200  hover:bg-(--bg-hover) hover:scale-105 active:scale-95;
 }
 
 .main-btn {
   @apply rounded cursor-pointer transition-all duration-200 hover:bg-indigo-600 hover:text-white hover:scale-105 active:scale-95;
-  @apply disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 disabled:hover:bg-transparent;
+  @apply disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:text-(--text) disabled:hover:scale-100 disabled:hover:bg-transparent;
 }
 
 .li-class {
