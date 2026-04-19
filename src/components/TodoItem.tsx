@@ -7,6 +7,8 @@ import {
   TrashIcon,
 } from "@heroicons/react/24/outline";
 
+const MAX_TODO_LENGTH = 1000;
+
 type TodoItemProps = {
   todo: Todo;
   onToggle: (id: number) => void;
@@ -48,6 +50,7 @@ const TodoItem = ({
         <input
           type="text"
           value={input}
+          maxLength={MAX_TODO_LENGTH}
           className="flex-1 p-1 border border-gray-200 rounded outline-none focus:ring-1 focus:ring-blue-500 min-w-0 todo-input"
           autoFocus
           onChange={(e) => setInput(e.target.value)}
