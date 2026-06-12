@@ -22,22 +22,22 @@ const TodoInput = ({ addTodo }: TodoInputProps) => {
 
   return (
     <form
-      className="m-4 flex w-full max-w-lg gap-2 flex-col"
+      className="m-4 flex w-full max-w-lg flex-col gap-2"
       onSubmit={handleSubmit}
     >
-      <div className="flex gap-2">
+      <div className="flex flex-row flex-wrap items-stretch gap-2 w-full">
         {/* input field for entering new todo */}
         <input
           value={input}
           type="text"
           maxLength={MAX_TODO_LENGTH}
-          className="todo-input px-3 p-2"
+          className="todo-input flex-1 min-w-0 px-3 p-2"
           onChange={(e) => setInput(e.target.value)}
           placeholder="Enter a new todo..."
         />
         {/* submit button */}
         <button
-          className="p-2 main-btn border border-indigo-500 hover:bg-indigo-600 transition-colors duration-500"
+          className="p-2 main-btn border border-indigo-500 hover:bg-indigo-600 transition-colors duration-500 shrink-0"
           disabled={!input.trim()}
           type="submit"
         >
@@ -45,7 +45,7 @@ const TodoInput = ({ addTodo }: TodoInputProps) => {
         </button>
       </div>
       {/* Character count */}
-      <p className="text-xs text-gray-500">
+      <p className="text-xs text-gray-500 text-right w-full">
         {input.length} / {MAX_TODO_LENGTH}
       </p>
     </form>

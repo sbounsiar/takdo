@@ -15,7 +15,7 @@ const TodoFilter = ({
   todos,
 }: TodoFilterProps) => {
   return (
-    <div className="w-full max-w-lg mx-4 flex justify-between  items-baseline-last">
+    <div className="w-full max-w-lg mx-4 flex flex-col sm:flex-row justify-between items-start gap-2">
       {/* filter dropdown */}
       <select
         value={filter}

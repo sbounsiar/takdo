@@ -101,10 +101,10 @@ const App = () => {
   );
 
   return (
-    <div className="app-root min-h-dvh flex flex-col items-center p-5 transition-colors duration-300">
+    <div className="app-root min-h-screen flex flex-col items-center p-5 transition-colors duration-300">
       {/* Theme Toggle Button */}
       <button
-        className="p-2 btn text-[var(--text)] absolute top-1 right-2 m-2"
+        className="p-2 btn text-(--text) absolute top-1 right-2 m-2"
         onClick={toggleTheme}
       >
         {darkMode ? (
@@ -122,9 +122,9 @@ const App = () => {
         <img
           src="/heroImage.svg"
           alt="App Illustration"
-          className={` max-w-lg m-auto my-4
-        ${todos.length > 0 ? "w-40" : "w-md"}
-      `}
+          className="max-w-full h-auto w-full sm:w-40 m-auto my-4"
+          //   className={` max-w-lg m-auto my-4
+          // ${todos.length > 0 ? "w-40" : "w-md"}
         />
       </section>
 

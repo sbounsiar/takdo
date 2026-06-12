@@ -28,9 +28,13 @@
 }
 
 .todo-input {
-  @apply rounded flex-1 border border-gray-300 focus:outline-none hover:bg-(--bg-hover) transition-colors duration-300;
+  @apply rounded flex-1 border border-gray-300 transition-colors duration-300;
   color: var(--text);
   background-color: transparent;
+}
+.todo-input:hover,
+.todo-input:focus {
+  background-color: var(--bg-hover);
 }
 
 .text-muted {
@@ -38,22 +42,33 @@
 }
 
 .select-input {
-  @apply px-3 py-1 mb-2 rounded border border-gray-300 hover:bg-(--bg-hover) focus:outline-none transition-colors duration-500;
+  @apply px-3 py-1 mb-2 rounded border border-gray-300 focus:outline-none transition-colors duration-500;
   color: var(--text);
   background-color: transparent;
 }
+.select-input:hover,
+.select-input:focus {
+  background-color: var(--bg-hover);
+}
 
 .btn {
-  @apply rounded cursor-pointer transition-all duration-200  hover:bg-(--bg-hover) hover:scale-105 active:scale-95;
+  @apply rounded cursor-pointer transition-all duration-200 hover:scale-105 active:scale-95;
+  background-color: transparent;
+}
+.btn:hover {
+  background-color: var(--bg-hover);
 }
 
 .main-btn {
   @apply rounded cursor-pointer transition-all duration-200 hover:bg-indigo-600 hover:text-white hover:scale-105 active:scale-95;
-  @apply disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:text-(--text) disabled:hover:scale-100 disabled:hover:bg-transparent;
+}
+.main-btn:disabled {
+  @apply cursor-not-allowed opacity-50;
+  background-color: transparent;
 }
 
 .li-class {
-  @apply flex items-center justify-between m-2 p-3 border rounded-lg min-h-12 shadow-md hover:scale-102 transition-all duration-200;
+  @apply flex items-center justify-between m-2 p-3 border rounded-lg min-h-12 shadow-md hover:scale-105 transition-all duration-200;
   background-color: var(--li-bg);
   border-color: rgba(148, 163, 184, 0.08);
   color: var(--text);

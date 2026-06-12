@@ -45,7 +45,10 @@ const TodoItem = ({
   return todo.isEditing ? (
     // edit mode ===========================================
     <li className="li-class">
-      <form onSubmit={handleSubmit} className="flex items-center gap-2 w-full">
+      <form
+        onSubmit={handleSubmit}
+        className="flex flex-col sm:flex-row items-center gap-2 w-full"
+      >
         {/* input field for editing todo */}
         <input
           type="text"
@@ -55,7 +58,7 @@ const TodoItem = ({
           autoFocus
           onChange={(e) => setInput(e.target.value)}
         />
-        <div className="flex items-center gap-1 shrink-0">
+        <div className="flex w-full sm:w-auto justify-end items-center gap-1 shrink-0">
           {/* save button */}
           <button disabled={!input.trim()} type="submit" className="p-2 btn">
             <CheckIcon className="w-5 h-5" />
@@ -73,7 +76,7 @@ const TodoItem = ({
     </li>
   ) : (
     // view mode ===========================================
-    <li className="li-class">
+    <li className="li-class flex flex-row flex-wrap items-center gap-2">
       <div className="flex items-center gap-3 min-w-0 flex-1">
         {/* checkbox for marking todo as complete */}
         <input
@@ -91,7 +94,7 @@ const TodoItem = ({
           {todo.text}
         </label>
       </div>
-      <div className="flex items-center gap-1 shrink-0 ml-4">
+      <div className="flex items-center gap-1 shrink-0 justify-end">
         {/* edit button */}
         <button
           type="button"
