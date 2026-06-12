@@ -47,18 +47,18 @@ const TodoItem = ({
     <li className="li-class">
       <form
         onSubmit={handleSubmit}
-        className="flex flex-col sm:flex-row items-center gap-2 w-full"
+        className="flex flex-row flex-wrap items-center gap-2 w-full"
       >
         {/* input field for editing todo */}
         <input
           type="text"
           value={input}
           maxLength={MAX_TODO_LENGTH}
-          className="flex-1 p-1 border border-gray-200 rounded outline-none focus:ring-1 focus:ring-blue-500 min-w-0 todo-input"
+          className="flex-1 min-w-0 p-1 border border-gray-200 rounded outline-none focus:ring-1 focus:ring-blue-500 todo-input"
           autoFocus
           onChange={(e) => setInput(e.target.value)}
         />
-        <div className="flex w-full sm:w-auto justify-end items-center gap-1 shrink-0">
+        <div className="flex w-auto justify-end items-center gap-1 shrink-0">
           {/* save button */}
           <button disabled={!input.trim()} type="submit" className="p-2 btn">
             <CheckIcon className="w-5 h-5" />
