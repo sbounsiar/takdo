@@ -1,73 +1,110 @@
-# React + TypeScript + Vite
+# ✨ Takdo – Your Todo App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive Todo application built with **React, TypeScript, and Tailwind CSS**. Takdo helps you organize your daily tasks with a clean interface, simple task management, and light and dark themes.
 
-Currently, two official plugins are available:
+🔗 **Live Demo:** [https://takdo.netlify.app/](https://takdo.netlify.app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 📸 Screenshots
 
-## React Compiler
+### Home – Light Mode
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+![Takdo Homepage](./docs/screenshots/homepage.png)
 
-## Expanding the ESLint configuration
+### Dark Mode
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+![Takdo Dark Mode](./docs/screenshots/dark-mode.png)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Mobile View
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+![Takdo Mobile View](./docs/screenshots/mobile-view.png)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## ✨ Features
+
+- **Task Management:** Add, edit, delete, and complete tasks.
+- **Task Filtering:** Filter tasks by All, Active, and Completed.
+- **Persistent Storage:** Tasks and theme preference are saved in localStorage, so they survive a page refresh (data stays in your browser and isn't synced across devices).
+- **Theme Toggle:** Switch between light and dark modes.
+- **Responsive Design:** Works across desktop, tablet, and mobile screens.
+
+## 🛠️ Tech Stack
+
+- **React** – UI development
+- **TypeScript** – Static typing
+- **Vite** – Development server and build tool
+- **Tailwind CSS** – Styling
+- **Context API** – Shared application state
+- **Heroicons** – Icons
+- **localStorage** – Client-side data persistence
+
+## 🚀 Getting Started
+
+Follow these steps to run Takdo locally.
+
+### Prerequisites
+
+- Node.js
+- npm
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/sbounsiar/takdo
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd takdo
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open the local URL displayed in your terminal.
+
+### Build for Production
+
+To create an optimized production build:
+
+```bash
+npm run build
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+To preview the production build locally:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run preview
 ```
+
+## 📁 Project Structure
+
+```text
+src/
+├── components/
+├── contexts/
+├── hooks/
+├── App.tsx
+├── main.tsx
+└── index.css
+```
+
+## 📌 Future Improvements
+
+- Add task due dates and priorities.
+- Email or browser reminders for upcoming tasks.
+- Improve keyboard accessibility.
+
+## 📄 License
+
+This project is available under the MIT License. See the [LICENSE](./LICENSE) file for details.
