@@ -88,11 +88,14 @@ const TodoItem = ({
       <div className="flex items-center gap-3 min-w-0 flex-1">
         {/* checkbox for marking todo as complete */}
         <input
-          className="w-4 h-4 shrink-0 cursor-pointer"
+          className="appearance-none w-4 h-4 shrink-0 cursor-pointer rounded-sm border border-gray-400 bg-white checked:bg-indigo-500 checked:border-indigo-500 dark:bg-gray-700 dark:border-gray-500 dark:checked:bg-indigo-500 dark:checked:border-indigo-500 checked:after:content-['✓'] checked:after:flex checked:after:items-center checked:after:justify-center checked:after:text-white checked:after:text-xs checked:after:font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
           id={`todo-${todo.id}`}
           type="checkbox"
           checked={todo.completed}
           onChange={() => onToggle(todo.id)}
+          aria-label={
+            todo.completed ? "Mark as incomplete" : "Mark as complete"
+          }
         />
 
         {/* todo text */}
