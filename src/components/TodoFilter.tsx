@@ -21,6 +21,7 @@ const TodoFilter = ({
         value={filter}
         onChange={(e) => setFilter(e.target.value as Filter)}
         className="select-input"
+        aria-label="Filter tasks"
       >
         <option value="all">All Tasks</option>
         <option value="active">Active</option>

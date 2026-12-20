@@ -25,7 +25,7 @@ const useLocalStorage = <T,>(key: string, defaultValue: T) => {
     } catch (error) {
       console.error("Error writing to localStorage:", error);
     }
-  }, [value]);
+  }, [key, value]);
 
   // Return the current value and a function to update it
   return [value, setValue] as const;

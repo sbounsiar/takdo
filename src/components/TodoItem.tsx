@@ -56,18 +56,26 @@ const TodoItem = ({
           maxLength={MAX_TODO_LENGTH}
           className="flex-1 min-w-0 p-1 border border-gray-200 rounded outline-none focus:ring-1 focus:ring-blue-500 todo-input"
           autoFocus
+          aria-label="Edit todo text"
           onChange={(e) => setInput(e.target.value)}
         />
         <div className="flex w-auto justify-end items-center gap-1 shrink-0">
           {/* save button */}
-          <button disabled={!input.trim()} type="submit" className="p-2 btn">
+          <button
+            disabled={!input.trim()}
+            type="submit"
+            className="p-2 btn"
+            aria-label="Save todo"
+          >
             <CheckIcon className="w-5 h-5" />
           </button>
+
           {/* cancel edit button */}
           <button
             type="button"
             onClick={() => onCancelEdit(todo.id)}
             className="p-2 btn"
+            aria-label="Cancel editing"
           >
             <XMarkIcon className="w-5 h-5" />
           </button>
@@ -86,28 +94,35 @@ const TodoItem = ({
           checked={todo.completed}
           onChange={() => onToggle(todo.id)}
         />
+
         {/* todo text */}
         <label
           htmlFor={`todo-${todo.id}`}
-          className={`truncate cursor-pointer todo-text ${todo.completed ? "line-through text-muted" : ""}`}
+          className={`truncate cursor-pointer todo-text ${
+            todo.completed ? "line-through text-muted" : ""
+          }`}
         >
           {todo.text}
         </label>
       </div>
+
       <div className="flex items-center gap-1 shrink-0 justify-end">
         {/* edit button */}
         <button
           type="button"
           onClick={() => onEdit(todo.id)}
           className="p-2 btn"
+          aria-label="Edit todo"
         >
           <PencilSquareIcon className="w-5 h-5" />
         </button>
+
         {/* delete button */}
         <button
           type="button"
           onClick={() => onDelete(todo.id)}
           className="p-2 btn"
+          aria-label="Delete todo"
         >
           <TrashIcon className="w-5 h-5" />
         </button>

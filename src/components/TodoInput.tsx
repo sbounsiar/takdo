@@ -40,6 +40,7 @@ const TodoInput = ({ addTodo }: TodoInputProps) => {
           className="p-2 main-btn border border-indigo-500 hover:bg-indigo-600 transition-colors duration-500 shrink-0"
           disabled={!input.trim()}
           type="submit"
+          aria-label="Add todo"
         >
           <PlusIcon className="w-8 h-8" />
         </button>

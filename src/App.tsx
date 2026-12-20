@@ -106,6 +106,7 @@ const App = () => {
       <button
         className="p-2 btn text-(--text) absolute top-1 right-2 m-2"
         onClick={toggleTheme}
+        aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
       >
         {darkMode ? (
           <MoonIcon className="h-5 w-5" />
@@ -115,8 +116,8 @@ const App = () => {
       </button>
 
       {/* App Header */}
-      <section>
-        <h1 className="text-3xl md:text-5xl md:mb-10 mt-4 mb-2 cursor-default  font-bold tracking-tighter bg-gradient-to-r from-blue-500 to-indigo-500 bg-clip-text text-transparent hover:from-indigo-500 hover:to-teal-400 transition-colors duration-500 animate-fade-in">
+      <section className="flex flex-col items-center gap-4">
+        <h1 className="text-3xl md:text-5xl mt-4 mb-2 leading-normal cursor-default  font-bold tracking-tighter bg-gradient-to-r from-blue-500 to-indigo-500 bg-clip-text text-transparent hover:from-indigo-500 hover:to-teal-400 transition-colors duration-500 animate-fade-in">
           Takdo.. your Todo App
         </h1>
         <img
