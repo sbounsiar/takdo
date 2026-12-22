@@ -149,6 +149,11 @@ const App = () => {
         onCancelEdit={cancelEditTodo}
         onDelete={deleteTodo}
       />
+
+      {/* Footer */}
+      <footer className="mt-auto py-4 text-center text-xs text-(--muted)">
+        © {new Date().getFullYear()} sbounsiar. All rights reserved.
+      </footer>
     </div>
   );
 };
