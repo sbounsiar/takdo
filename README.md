@@ -6,17 +6,15 @@ A modern, responsive Todo application built with **React, TypeScript, and Tailwi
 
 ## 📸 Screenshots
 
-### Home – Light Mode
+## 📸 Screenshots
 
-![Takdo Homepage](./docs/screenshots/homepage.png)
+|                                      Home – Light Mode                                       |                                      Dark Mode                                      |
+| :------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------: |
+| <img src="./docs/screenshots/homepage.png" alt="Takdo homepage in light mode" width="400" /> | <img src="./docs/screenshots/dark-mode.png" alt="Takdo in dark mode" width="400" /> |
 
-### Dark Mode
-
-![Takdo Dark Mode](./docs/screenshots/dark-mode.png)
-
-### Mobile View
-
-![Takdo Mobile View](./docs/screenshots/mobile-view.png)
+|                                     Mobile View                                      |
+| :----------------------------------------------------------------------------------: |
+| <img src="./docs/screenshots/mobile-view.png" alt="Takdo mobile view" width="300" /> |
 
 ## ✨ Features
 
